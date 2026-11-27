@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=LR; bgcolor="white"; nodesep=0.28; ranksep=0.42; pad=0.2;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#33475B", fillcolor="#F3F6F9", margin="0.14,0.08"];
+  edge [fontname="Helvetica", fontsize=10, color="#5A6B7B", fontcolor="#33475B", arrowsize=0.7];
+  src [label="football-data.co.uk\nCSV de SP1 y SP2", fillcolor="#FFFFFF"];
+  subgraph cluster_uc { label="Unity Catalog · catálogo goalmetry · Azure Databricks (Serverless)"; fontname="Helvetica"; fontsize=12; style="rounded"; color="#1B7F5B";
+    vol [label="bronze.landing\n(volumen)"];
+    raw [label="bronze.partidos_raw\ntexto sin transformar", fillcolor="#F4E3D3"];
+    silver [label="silver.partidos\ntipado, validado, MERGE", fillcolor="#E4E9EE"];
+    ops [label="ops.partidos_rechazados\nops.metricas_calidad", fillcolor="#FBE3E3"];
+    gold [label="gold.dm_clasificacion\ngold.dm_rendimiento_equipo\ngold.dm_tendencias_temporada", fillcolor="#FBF0C9"];
+    view [label="gold.v_clasificacion_analistas\n(vista restringida)", fillcolor="#FBF0C9"];
+  }
+  users [label="grupo\ngoalmetry_analysts", fillcolor="#FFFFFF"];
+  src -> vol [label="01"]; vol -> raw [label="02"]; raw -> silver [label="03"]; raw -> ops [label="03"]; silver -> gold [label="04"]; gold -> view [label="05"];
+  view -> users [label="SELECT"]; gold -> users [label="SELECT (2 marts)", style=dashed];
+  labelloc="b"; fontname="Helvetica"; fontsize=12; label="\nLakeflow Job goalmetry_pipeline:  setup → descarga → bronze → silver → gold → tests\n05_seguridad y 06_optimizacion se ejecutan a mano, fuera del Job";
+}
