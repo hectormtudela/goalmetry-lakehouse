@@ -1,4 +1,4 @@
-# Goalmetry Lakehouse · Capturas de los pasos 1 a 9
+# Goalmetry Lakehouse · Capturas de los pasos 1 a 11
 
 Ejecutado el 27/11/2026 en el workspace `adb-dp750` con compute Serverless.
 
@@ -119,6 +119,12 @@ Cambio en `06_optimizacion`: `OPTIMIZE {tabla}` pasa a `OPTIMIZE {tabla} FULL`. 
 | Perfil: leído de caché | 100 % | 100 % |
 
 **Conclusión:** no hay mejora atribuible a la optimización. La tabla ocupa un único fichero de menos de 1 MB, `OPTIMIZE FULL` no reescribió nada y los dos perfiles leen lo mismo. La diferencia de 55 ms entre medianas es compatible con la variación normal y la caché.
+
+## Paso 10 · GitHub
+
+| Captura | Qué se ve |
+|---|---|
+| `10a-github-repositorio.png` | [Repositorio](https://github.com/hectormtudela/goalmetry-lakehouse) privado, rama `main`, estructura de carpetas y primer commit |
 
 ## Comprobaciones del paso 11
 

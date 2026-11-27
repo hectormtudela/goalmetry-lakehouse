@@ -86,7 +86,7 @@ Ejecuta `06_optimizacion` **una sola vez** (usa `OPTIMIZE ... FULL`). Abre el **
 📸 **Capturas:** tabla antes/después y los dos perfiles. Si no mejora, explícalo: la tabla es muy pequeña y apenas hay ficheros que saltar.
 
 ## 10. GitHub (bloque H)
-Crea el repositorio `goalmetry-lakehouse` y sube la carpeta del proyecto completa.
+Crea el repositorio [`goalmetry-lakehouse`](https://github.com/hectormtudela/goalmetry-lakehouse) y sube la carpeta del proyecto completa.
 
 ```bash
 git add .

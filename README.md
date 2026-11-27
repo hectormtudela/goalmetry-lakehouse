@@ -17,7 +17,7 @@ Pipeline de datos en **Azure Databricks** sobre resultados de la Primera (`SP1`)
 | E · Calidad | 7 reglas de rechazo, 1 aviso, tabla de rechazos y métricas | `03d`, `05a` |
 | F · Orquestación | Lakeflow Job de 6 tareas, reintento, fallo provocado y reparación | `06a`–`07g` |
 | G · Optimización | Medición antes y después de *liquid clustering* (sin mejora atribuible) | `09a`–`09h` |
-| H · Ciclo de vida (parcial) | Git, parámetros, pruebas automáticas y pasos de reproducción. Sin Asset Bundles ni CI/CD | `06c` |
+| H · Ciclo de vida (parcial) | Git, parámetros, pruebas automáticas y pasos de reproducción. Sin Asset Bundles ni CI/CD | `06c`, `10a` |
 
 Las evidencias son las capturas de [`docs/capturas/`](docs/capturas/README.md).
 
@@ -48,6 +48,8 @@ Las evidencias son las capturas de [`docs/capturas/`](docs/capturas/README.md).
 - **GitHub**
 
 ## 4. Instalación y configuración
+
+**Repositorio:** [github.com/hectormtudela/goalmetry-lakehouse](https://github.com/hectormtudela/goalmetry-lakehouse) (privado).
 
 ### Requisitos
 
