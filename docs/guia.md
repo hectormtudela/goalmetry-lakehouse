@@ -121,4 +121,169 @@ Repite con `lote = lote_03`: debe salir `modificados = 1`, y el partido Equipo A
 | tests | `07_tests` |
 
 - **Parámetros del job:** `catalogo` = `goalmetry`, `lote` = `lote_02`.
-- En `descarga`: **Reintentos** =
+- En `descarga`: **Reintentos** = 1.
+- **Notificaciones:** correo en caso de fallo.
+
+Pulsa **Ejecutar ahora**.
+
+📸 **Capturas:** el grafo de tareas con los parámetros, la ejecución correcta y el resultado de `tests`.
+
+*Grafo de tareas y parámetros*
+
+![Grafo de tareas y parámetros](capturas/06a-job-grafo-parametros.png)
+
+*Ejecución correcta, 6 de 6 tareas*
+
+![Ejecución correcta, 6 de 6 tareas](capturas/06b-job-ejecucion-correcta.png)
+
+*11 de 11 pruebas correctas*
+
+![11 de 11 pruebas correctas](capturas/06c-job-resultado-tests.png)
+
+## 7. Error provocado y reparación (bloque F)
+**Ejecutar ahora con parámetros diferentes** y pon `lote` = `lote_99`. Falla `descarga` con *Lote desconocido* y las siguientes no se ejecutan.
+
+📸 **Captura:** la ejecución fallida y el mensaje de error.
+
+*Lanzamiento con lote_99*
+
+![Lanzamiento con lote_99](capturas/07a-ejecutar-con-lote99.png)
+
+*descarga falla y las siguientes no se ejecutan*
+
+![descarga falla y las siguientes no se ejecutan](capturas/07b-ejecucion-fallida.png)
+
+*Error: lote desconocido*
+
+![Error: lote desconocido](capturas/07c-error-lote-desconocido.png)
+
+En esa ejecución, **Reparar ejecución**, cambia `lote` a `lote_02` y confirma.
+
+📸 **Capturas:** la reparación correcta y el historial de ejecuciones.
+
+*Reparación con lote_02*
+
+![Reparación con lote_02](capturas/07d-reparar-con-lote02.png)
+
+*Reparación correcta*
+
+![Reparación correcta](capturas/07e-reparacion-correcta.png)
+
+*Historial de ejecuciones*
+
+![Historial de ejecuciones](capturas/07f-historial-ejecuciones.png)
+
+*Intentos de descarga*
+
+![Intentos de descarga](capturas/07g-intentos-descarga.png)
+
+## 8. Seguridad y gobierno (bloque B)
+**Tu usuario → Configuración → Identidad y acceso → Grupos → Agregar grupo:** `goalmetry_analysts`. No te añadas a ningún grupo `goalmetry_admins`. Después ejecuta `05_seguridad`.
+
+📸 **Capturas:** tabla frente a vista (la vista solo muestra `SP1`), `SHOW GRANTS` antes y después del `REVOKE`, etiquetas y comentarios, y la pestaña **Linaje** de `gold.dm_clasificacion`.
+
+*Grupo goalmetry_analysts*
+
+![Grupo goalmetry_analysts](capturas/08a-grupo-de-cuenta.png)
+
+*Tabla frente a vista: la vista solo muestra SP1*
+
+![Tabla frente a vista: la vista solo muestra SP1](capturas/08b-tabla-vs-vista.png)
+
+*SHOW GRANTS tras el GRANT*
+
+![SHOW GRANTS tras el GRANT](capturas/08c-show-grants-tras-grant.png)
+
+*SHOW GRANTS tras el REVOKE*
+
+![SHOW GRANTS tras el REVOKE](capturas/08d-show-grants-tras-revoke.png)
+
+*Privilegios del grupo*
+
+![Privilegios del grupo](capturas/08e-show-grants-grupo.png)
+
+*Comentarios de columnas*
+
+![Comentarios de columnas](capturas/08f-comentarios-columnas.png)
+
+*Etiquetas*
+
+![Etiquetas](capturas/08g-etiquetas-catalogo.png)
+
+*Linaje: lista*
+
+![Linaje: lista](capturas/08h-linaje-lista.png)
+
+*Linaje: grafo*
+
+![Linaje: grafo](capturas/08i-linaje-grafo.png)
+
+Limitación que debes explicar: con una sola identidad, el efecto se comprueba con la vista y con `SHOW GRANTS`, no entrando como analista.
+
+## 9. Optimización (bloque G)
+Ejecuta `06_optimizacion` **una sola vez** (usa `OPTIMIZE ... FULL`). Abre el **perfil de consulta** de la medición de antes y de después.
+
+📸 **Capturas:** tabla antes/después y los dos perfiles. Si no mejora, explícalo: la tabla es muy pequeña y apenas hay ficheros que saltar. **Resultado:** mediana de 0,526 a 0,471 s, sin mejora atribuible (un único fichero, `OPTIMIZE FULL` no reescribió nada).
+
+*Línea con OPTIMIZE FULL*
+
+![Línea con OPTIMIZE FULL](capturas/09a-linea-optimize-full.png)
+
+*Comparativa antes y después*
+
+![Comparativa antes y después](capturas/09b-tabla-antes-despues.png)
+
+*OPTIMIZE FULL: 0 ficheros cambiados*
+
+![OPTIMIZE FULL: 0 ficheros cambiados](capturas/09c-optimize-full-metricas.png)
+
+*Consultas de antes*
+
+![Consultas de antes](capturas/09d-consultas-antes.png)
+
+*Perfil de antes*
+
+![Perfil de antes](capturas/09e-perfil-antes.png)
+
+*Consultas de después*
+
+![Consultas de después](capturas/09f-consultas-despues.png)
+
+*Perfil de después*
+
+![Perfil de después](capturas/09g-perfil-despues.png)
+
+*totalConsideredFiles: 1*
+
+![totalConsideredFiles: 1](capturas/09h-optimize-ficheros-considerados.png)
+
+## 10. GitHub (bloque H)
+Crea el repositorio [`goalmetry-lakehouse`](https://github.com/hectormtudela/goalmetry-lakehouse) y sube la carpeta del proyecto completa.
+
+```bash
+git add .
+git commit -m "Proyecto final DP-750: Goalmetry Lakehouse"
+git push
+```
+Si es privado, da acceso al profesor. Cita la fuente de datos: https://www.football-data.co.uk/spainm.php
+
+📸 **Captura:** el repositorio en GitHub.
+
+*Repositorio en GitHub*
+
+![Repositorio en GitHub](capturas/10a-github-repositorio.png)
+
+## 11. Cierre
+Comprueba que el job no tiene programación activa y que no queda ningún cómputo o almacén SQL encendido.
+
+*Job sin programación*
+
+![Job sin programación](capturas/07f-historial-ejecuciones.png)
+
+*Sin SQL warehouses*
+
+![Sin SQL warehouses](capturas/11a-sin-sql-warehouses.png)
+
+*Solo los computes Serverless por defecto*
+
+![Solo los computes Serverless por defecto](capturas/11b-compute-serverless.png)
