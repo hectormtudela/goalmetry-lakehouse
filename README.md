@@ -49,8 +49,6 @@ Las evidencias son las capturas de [`docs/capturas/`](docs/capturas/README.md).
 
 ## 4. Instalación y configuración
 
-**Repositorio:** [github.com/hectormtudela/goalmetry-lakehouse](https://github.com/hectormtudela/goalmetry-lakehouse) (privado).
-
 ### Requisitos
 
 - Workspace de Databricks con Unity Catalog y cómputo Serverless.
